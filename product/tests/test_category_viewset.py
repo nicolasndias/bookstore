@@ -23,7 +23,10 @@ class CategoryViewSet(APITestCase):
         self.assertEqual(category_data["results"][0]["title"], self.category.title)
 
     def test_create_category(self):
-        data = json.dumps({"title": "technology"})
+        data = json.dumps({
+            "title": "technology",
+            "slug": "technology",
+        })
 
         response = self.client.post(
             reverse("category-list", kwargs={"version": "v1"}),
@@ -36,3 +39,4 @@ class CategoryViewSet(APITestCase):
         created_category = Category.objects.get(title="technology")
 
         self.assertEqual(created_category.title, "technology")
+        self.assertEqual(created_category.slug, "technology")
